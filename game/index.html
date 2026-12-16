@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Tideglass</title>
+  <link href="survey.css" rel="stylesheet">
+  <script defer src="sites.js"></script>
+  <script defer src="fieldglass.js"></script>
+  <script defer src="survey.js"></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <div class="identity">
+        <div class="emblem" aria-hidden="true">◎</div>
+        <div><p class="label">COASTAL OBSERVATORY</p><h1>Tideglass</h1></div>
+      </div>
+      <div class="controls">
+        <button id="mode" type="button" aria-pressed="false">Practice</button>
+        <button id="sound" type="button" aria-pressed="false">Sound off</button>
+        <button id="pause" type="button">Pause</button>
+      </div>
+    </header>
+
+    <nav id="route" aria-label="Survey route"></nav>
+
+    <section class="briefing" aria-labelledby="site-title">
+      <div>
+        <p id="site-label" class="label"></p>
+        <h2 id="site-title"></h2>
+        <p id="site-note"></p>
+      </div>
+      <div class="readout">
+        <div class="remaining"><strong id="remaining"></strong><span>Differences<br>remaining</span></div>
+        <div class="tide">
+          <span id="clock-label" class="label">TIDE WINDOW</span>
+          <span id="timer" role="timer"></span>
+          <div class="gauge" aria-hidden="true"><i id="tide-fill"></i></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="comparison" aria-label="Compare the two surveys">
+      <figure>
+        <figcaption><span><b>A</b> Reference survey</span><small>BASELINE</small></figcaption>
+        <canvas id="reference" width="768" height="512" tabindex="0" aria-label="Reference survey. Use arrow keys to aim and Enter to mark."></canvas>
+      </figure>
+      <figure>
+        <figcaption><span><b>B</b> Return survey</span><small>FIELD OBSERVATION</small></figcaption>
+        <canvas id="return" width="768" height="512" tabindex="0" aria-label="Return survey. Use arrow keys to aim and Enter to mark."></canvas>
+      </figure>
+    </section>
+
+    <section class="fieldwork" aria-label="Field notes and tools">
+      <div class="field-log">
+        <p class="label">FIELD LOG <span id="tally"></span></p>
+        <p id="status" role="status">Mark a difference in either survey.</p>
+        <ul id="finds" aria-label="Recent discoveries"></ul>
+      </div>
+      <div class="tools">
+        <button id="restart" type="button">Restart</button>
+        <button id="lens" type="button" aria-pressed="false">Fieldglass <kbd>L</kbd></button>
+        <button id="hint" type="button">Clue <kbd>H</kbd> <span id="hint-count"></span></button>
+      </div>
+    </section>
+    <footer>
+      <p>Click either survey or use <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> and <kbd>Enter</kbd> to mark. <kbd>Shift</kbd> slows aim.</p>
+      <p>Miss −5s · Clue −12s <button id="help" type="button">How to play</button></p>
+    </footer>
+  </main>
+
+  <dialog id="message">
+    <p id="message-label" class="label"></p>
+    <h2 id="message-title"></h2>
+    <p id="message-body"></p>
+    <div class="dialog-controls">
+      <button id="message-secondary" type="button">Close</button>
+      <button id="message-primary" type="button"></button>
+    </div>
+  </dialog>
+</body>
+</html>
